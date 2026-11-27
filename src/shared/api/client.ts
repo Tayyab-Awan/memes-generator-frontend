@@ -1,10 +1,13 @@
 import { networkError, parseApiError } from "./errors";
 
 function apiUrl(path: string): string {
-  const base = process.env.NEXT_PUBLIC_API_URL;
+  const isServer = typeof window === "undefined";
+  const base = isServer
+    ? process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL
+    : process.env.NEXT_PUBLIC_API_URL;
   if (!base) {
     throw new Error(
-      "NEXT_PUBLIC_API_URL is not set. Copy .env.example to .env.local.",
+      "The API URL is not set. Configure NEXT_PUBLIC_API_URL and, for server-side requests, optionally INTERNAL_API_URL.",
     );
   }
   return `${base.replace(/\/+$/, "")}${path}`;

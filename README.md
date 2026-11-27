@@ -16,6 +16,16 @@ pnpm dev
 
 The app runs at <http://localhost:4000>. The backend must be running (default <http://localhost:3000>). Its Swagger docs are at `{NEXT_PUBLIC_API_URL}/docs`.
 
+### Docker Compose
+
+The frontend and backend Compose projects both use the external Docker network `memes-shared`. Create it once before starting either project:
+
+```bash
+docker network create memes-shared
+```
+
+Compose will fail if this network does not already exist. Both containers use it to reach each other by service name, such as `app-backend`.
+
 ### CORS
 
 The backend only accepts browser requests from the origins listed in its `CORS_ORIGIN` env var. The default is `http://localhost:5173`. Add this frontend's origin to the backend's `.env` (comma-separated) and restart it:
@@ -28,9 +38,10 @@ If `CORS_ORIGIN` doesn't include this origin, creating a meme and loading the ga
 
 ## Environment variables
 
-| Name                  | Required | Example                 | Description                                                                                                              |
-| --------------------- | -------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `NEXT_PUBLIC_API_URL` | Yes      | `http://localhost:3000` | Base URL of the backend API. Used in the browser and on the server. Inlined at build time, so rebuild after changing it. |
+| Name                  | Required | Example                   | Description                                                                                                                                                                                   |
+| --------------------- | -------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL` | Yes      | `http://localhost:5000`   | Backend URL used by browser requests. Inlined at build time, so rebuild after changing it.                                                                                                    |
+| `INTERNAL_API_URL`    | No       | `http://app-backend:5000` | Backend URL preferred for requests from the Next.js server. Falls back to `NEXT_PUBLIC_API_URL` when unset. Set it at runtime; in Docker, use the backend service name on the shared network. |
 
 ## Scripts
 

@@ -1,0 +1,18 @@
+services:
+  app-frontend:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?NEXT_PUBLIC_API_URL must be set}
+    image: memes-frontend:latest
+    ports:
+      - "127.0.0.1:4000:4000"
+    env_file:
+      - .env
+    networks:
+      - memes-shared
+    restart: unless-stopped
+
+networks:
+  memes-shared:
+    external: true
