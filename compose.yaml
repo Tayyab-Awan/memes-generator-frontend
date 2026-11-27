@@ -7,8 +7,8 @@ services:
     image: memes-frontend:latest
     ports:
       - "127.0.0.1:4000:4000"
-    env_file:
-      - .env
+    environment:
+      - INTERNAL_API_URL=${INTERNAL_API_URL:?INTERNAL_API_URL must be set}
     networks:
       - memes-shared
     restart: unless-stopped
